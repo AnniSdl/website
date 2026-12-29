@@ -27,6 +27,7 @@ Jede Seite gibt es zweimal: `.de.md` ist Deutsch, `.en.md` ist Englisch.
 | `_index.de.md` / `_index.en.md` | Startseite (alle Abschnitte inkl. Fragen und Kontakt – Texte stehen oben im Kopf der Datei) |
 | `beratung.de.md` / `.en.md` | Beratung (PRT) |
 | `kurse.de.md` / `.en.md` | Kurse (MBPM) – **hier stehen die Kurstermine** (oben im Kopf der Datei, erscheinen auch auf der Startseite) |
+| `downloads.de.md` / `.en.md` | Downloads (führt zu den beiden geschützten Bereichen) |
 | `ueber-mich.de.md` / `.en.md` | Über mich |
 | `impressum.de.md` / `.en.md` | Impressum |
 | `datenschutz.de.md` / `.en.md` | Datenschutz |
@@ -53,6 +54,8 @@ Links zu eigenen Seiten schreiben Sie in **beiden Sprachen gleich**, z. B. `[Kur
 |---|---|
 | `{{< buchen "beratung" >}}` | Knopf zur Buchung einer Beratung |
 | `{{< buchen "kurs" >}}` | Knopf zur Kursbuchung |
+| `{{< downloads "beratung" >}}` | Knopf zum Downloadbereich der Beratung |
+| `{{< downloads "kurs" >}}` | Knopf zum Downloadbereich der Kurse |
 | `{{< mail "Betreff" >}}` | E-Mail-Link mit vorausgefülltem Betreff |
 
 Die Buchungslinks und die E-Mail-Adresse selbst stehen zentral in der Datei **`hugo.toml`** unter „IHRE ANGABEN“. Solange ein Buchungslink leer ist, erscheint statt des Knopfes ein Hinweis.
@@ -74,6 +77,16 @@ termine:
 - **Neuer Termin:** einen ganzen Block ab `- titel:` kopieren, direkt darunter einfügen und anpassen.
 - **Vergangener Termin:** den ganzen Block löschen.
 - Die Leerzeichen am Zeilenanfang müssen genau so bleiben – sonst meldet GitHub einen Fehler (rotes Kreuz) und die alte Version bleibt online.
+
+## Downloadbereich (Meditationen und Materialien)
+
+Die Dateien liegen **nur bei All-inkl.**, nie in diesem Projekt. Dort gibt es die Ordner `beratung` und `kurse`, im Ordner `kurse` die Unterordner `Woche 1` bis `Woche 7`, darin jeweils `Deutsche Meditationen` und `Englische Meditationen`.
+
+- **Neue Datei:** bei All-inkl. in den passenden Ordner hochladen. Sie erscheint sofort in der Übersicht, der Dateiname wird zum Titel.
+- **Datei entfernen:** bei All-inkl. aus dem Ordner löschen.
+- **Passwort ändern:** in der All-inkl.-Verwaltung (KAS) beim Verzeichnisschutz.
+
+Die Adressen der beiden Bereiche stehen in `hugo.toml` unter `[params.downloads]`. Die Vorlage der Übersichtsseiten liegt in `werkzeuge/downloadbereich/`.
 
 ## Fotos
 

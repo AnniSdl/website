@@ -1,0 +1,7 @@
+{{- /* Knopf zum passwortgeschützten Downloadbereich ("beratung" oder "kurs").
+     Die Adressen stehen in hugo.toml unter [params.downloads]. */ -}}
+{{- with index site.Params.downloads . }}
+<p><a class="button hell" href="{{ . }}" rel="noopener">{{ i18n (printf "downloads_%s" $) }}</a></p>
+{{- else }}
+<p class="buchung-bald">{{ i18n "downloads_bald" }}</p>
+{{- end }}

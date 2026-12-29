@@ -1,0 +1,21 @@
+{{- /* Seite "Downloads": zwei Flächen, die zu den geschützten Bereichen führen.
+     Die Texte stehen im Kopf von content/downloads.*.md */ -}}
+{{ define "main" }}
+<article>
+  <header class="wrap seitenkopf">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="wrap content downloads-einleitung">
+    {{ .Content }}
+  </div>
+  <div class="wrap angebote">
+    {{- range .Params.bereiche }}
+    <section class="angebot {{ if eq .art "kurs" }}sand{{ else }}salbei{{ end }}">
+      <h2>{{ .titel }}</h2>
+      <p>{{ .text }}</p>
+      {{ partial "downloadknopf.html" .art }}
+    </section>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

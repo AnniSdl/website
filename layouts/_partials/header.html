@@ -15,6 +15,9 @@
     <div class="kopf-rechts">
       {{ partial "sprachwahl.html" . }}
       {{- $ziel := site.Params.buchung.allgemein | default (printf "%s#termine" site.Home.RelPermalink) }}
+      {{- with site.GetPage "/downloads" }}
+      <a class="button hell klein" href="{{ .RelPermalink }}"{{ if eq $current.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ i18n "downloads" }}</a>
+      {{- end }}
       <a class="button klein" href="{{ $ziel }}"{{ if hasPrefix $ziel "http" }} rel="noopener"{{ end }}>{{ i18n "buchen_kopf" }}</a>
     </div>
   </div>

@@ -451,7 +451,7 @@ a:focus-visible, .button:focus-visible {
 .footer-inner p { margin: 0; }
 
 /* ---------- Mittlere Breite: Menü in eigene Zeile ---------- */
-@media (max-width: 1060px) {
+@media (max-width: 1240px) {
   .header-inner nav { order: 3; width: 100%; }
 }
 
@@ -530,3 +530,31 @@ a:focus-visible, .button:focus-visible {
 /* Unterseiten: erster Absatz als Einleitung, etwas größer */
 .content > p:first-child { font-size: 1.25rem; color: var(--text-weich); }
 .content li { margin-bottom: 0.4rem; }
+
+/* Downloads: Knopf im Kopf und Übersichtsseite */
+.kopf-rechts { flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+.kopf-rechts .sprachwahl { margin-right: 0.5rem; }
+.button.hell[aria-current="page"] { background: var(--salbei-hell); }
+.downloads-einleitung { padding-bottom: 2rem; }
+.angebot > p:last-child { margin: auto 0 0; }
+
+/* Geschützte Übersichtsseiten bei All-inkl. (werkzeuge/downloadbereich) */
+.dateien { list-style: none; padding: 0; }
+.dateien a { display: inline-block; padding: 0.35rem 0; margin-right: 0.5rem; overflow-wrap: anywhere; }
+.antwort h2 { font-size: 1.2rem; margin: 1rem 0 0.25rem; }
+.faq > .leise, .faq > .dateien { margin: 1.25rem 0; }
+.dateien .leise { white-space: nowrap; }
+
+/* Knöpfe im Kopf stehen immer rechts, auch in schmalen Fenstern und auf dem Handy */
+@media (max-width: 680px) {
+  .site-header .kopf-rechts { width: 100%; flex-wrap: nowrap; justify-content: flex-end; gap: 0.5rem; }
+  .kopf-rechts .sprachwahl { margin-right: auto; }
+  .kopf-rechts .button.klein { padding: 0.5rem 0.8rem; white-space: nowrap; }
+}
+/* Breite Fenster: etwas engere Abstände, damit alles in eine Zeile passt (auch auf Englisch) */
+@media (min-width: 1241px) {
+  .header-inner { column-gap: 1.25rem; }
+  .site-header .menu { column-gap: 1.15rem; }
+  .kopf-rechts .sprachwahl { margin-right: 0.25rem; }
+  .kopf-rechts .button.klein { padding: 0.5rem 0.9rem; white-space: nowrap; }
+}

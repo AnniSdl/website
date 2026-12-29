@@ -57,7 +57,7 @@ Verworfen: Buchschriften mit Serifen (Newsreader, Cormorant, Fraunces), Flyer-Ha
 
 ## 5 · Aufbau der Seiten
 
-**Menü:** Start · Beratung (PRT) · Kurse (MBPM) · Über mich · „English“ · Knopf „Termin buchen“ (Link in `hugo.toml` → `buchung.allgemein`; leer = springt zu den Terminen auf der Startseite). Keine eigene Kontaktseite.
+**Menü:** Start · Beratung (PRT) · Kurse (MBPM) · Über mich · „English“ · Knopf „Downloads“ (nur Umriss) · Knopf „Termin buchen“ (Link in `hugo.toml` → `buchung.allgemein`; leer = springt zu den Terminen auf der Startseite). Keine eigene Kontaktseite.
 
 **Startseite** (lange Seite, Texte im Kopf von `content/_index.de.md` / `.en.md`):
 
@@ -73,6 +73,8 @@ Verworfen: Buchschriften mit Serifen (Newsreader, Cormorant, Fraunces), Flyer-Ha
 | 8 | Kontaktformular (mailto) | Leinen, Formular auf Papier |
 
 **Unterseiten:** Titel links, Foto rechts (eine runde Ecke oben rechts), darunter Text in einer Spalte (max. 42rem). Erster Absatz als größere Einleitung.
+
+**Downloads:** Die öffentliche Seite „Downloads“ führt zu zwei passwortgeschützten Bereichen (Beratung, Kurse) bei All-inkl. Die Übersichten dort entstehen automatisch aus den Ordnern (kleine PHP-Datei auf dem Server, weiterhin kein JavaScript). Dateien liegen nie in diesem Projekt.
 
 **Kurstermine** stehen nur an einer Stelle: im Kopf von `content/kurse.de.md` / `.en.md` unter `termine:`. Sie erscheinen auf der Kursseite (Baustein `{{< termine >}}`) und auf der Startseite.
 
@@ -128,4 +130,4 @@ python3 werkzeuge/vorschau.py /tmp/vorschau/website index.html vorschau-startsei
 - pretix-Links in `hugo.toml` eintragen
 - Platzhalter: Über mich, Preise und Dauer der Beratung, Gruppengröße, Voraussetzungen Kurs
 - Impressum und Datenschutz (Datenschutz: Abschnitt zum Kontaktformular ergänzen – es werden keine Daten über die Website übertragen)
-- Passwortgeschützter Downloadbereich (später bei All-inkl.)
+- Passwortgeschützten Downloadbereich bei All-inkl. einrichten (Vorlage: `werkzeuge/downloadbereich/`), danach die Adressen in `hugo.toml` eintragen

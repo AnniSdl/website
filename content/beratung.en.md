@@ -51,6 +51,12 @@ I offer two counselling sessions every week. Each session can be booked by one p
 
 Any questions? Write to me: {{< mail "Inquiry counselling" >}}
 
+## Counselling downloads
+
+Already attending counselling with me? You can find your materials in the protected download area.
+
+{{< downloads "beratung" >}}
+
 ## Important note
 
 My counselling is a preventive and health-education service. It is neither psychotherapy nor medical treatment and does not replace medical or psychotherapeutic diagnosis or treatment. Please have your pain assessed by a doctor.

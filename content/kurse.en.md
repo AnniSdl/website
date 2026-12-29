@@ -64,6 +64,12 @@ For adults with persistent pain or other chronic symptoms such as tinnitus or fa
 
 Any questions? Write to me: {{< mail "Inquiry course" >}}
 
+## Course downloads
+
+Taking part in a course? You can find the meditations for practice at home in the protected download area.
+
+{{< downloads "kurs" >}}
+
 ## Important note
 
 The courses are a preventive and health-education service. They do not replace medical, psychotherapeutic or physiotherapeutic diagnosis or treatment.

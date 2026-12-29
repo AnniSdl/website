@@ -69,6 +69,12 @@ Für Erwachsene mit anhaltenden Schmerzen oder anderen chronischen Beschwerden w
 
 Fragen vorab? Schreib mir: {{< mail "Anfrage Kurs" >}}
 
+## Downloads zum Kurs
+
+Du nimmst an einem Kurs teil? Die Meditationen für die Übungen zu Hause findest du im geschützten Downloadbereich.
+
+{{< downloads "kurs" >}}
+
 ## Wichtiger Hinweis
 
 Die Kurse sind ein Angebot der Prävention und Gesundheitsbildung. Sie ersetzen keine ärztliche, psychotherapeutische oder physiotherapeutische Diagnose oder Behandlung.

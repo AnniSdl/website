@@ -51,6 +51,14 @@ disableKinds = ["taxonomy", "term", "rss"]
     beratung = ""
     kurs = ""
 
+  # Adressen der passwortgeschützten Downloadbereiche bei All-inkl.
+  # Solange ein Eintrag leer ist (""), erscheint statt des Knopfes der
+  # Hinweis "Der Downloadbereich wird gerade eingerichtet".
+  # Hier NIE Passwörter eintragen.
+  [params.downloads]
+    beratung = ""   # z. B. "https://downloads.ann-kathrin-seidel.de/beratung/"
+    kurs = ""       # z. B. "https://downloads.ann-kathrin-seidel.de/kurse/"
+
 # ---------------------------------------------------------------------
 #  TECHNIK  –  bitte nicht ändern
 # ---------------------------------------------------------------------

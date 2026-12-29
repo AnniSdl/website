@@ -51,6 +51,12 @@ Jede Woche biete ich zwei Beratungstermine an. Jeder Termin kann von einer Perso
 
 Fragen vorab? Schreib mir: {{< mail "Anfrage Beratung" >}}
 
+## Downloads zur Beratung
+
+Du bist bereits bei mir in der Beratung? Deine Materialien findest du im geschützten Downloadbereich.
+
+{{< downloads "beratung" >}}
+
 ## Wichtiger Hinweis
 
 Meine Beratung ist ein Angebot der Prävention und Gesundheitsbildung. Sie ist keine Psychotherapie und keine Heilbehandlung und ersetzt keine ärztliche oder psychotherapeutische Diagnose oder Behandlung. Bitte lass deine Schmerzen ärztlich abklären.
