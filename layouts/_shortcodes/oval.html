@@ -1,0 +1,3 @@
+{{- /* Ovales Farbfeld mit kurzem Text. Im Text der Seite:
+       {{< oval "Überschrift" >}}Kurzer Text.{{< /oval >}} – höchstens zwei, drei kurze Sätze. */ -}}
+<aside class="oval">{{ partial "ovalform.html" . }}<p class="oval-titel">{{ .Get 0 }}</p><p>{{ .Inner | strings.TrimSpace }}</p></aside>

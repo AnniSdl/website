@@ -1,0 +1,47 @@
+{{- /*
+  Weicher Übergang zwischen zwei großen Farbflächen – übereinanderliegende,
+  halb durchsichtige Wellen mit feinen hellen Linien, wie auf dem Titelbild
+  des Flyers. Rein dekorativ.
+  Aufruf: partial "welle.html" "salbei-ton"
+  Name = Farbfläche darüber – Farbfläche darunter (Farben siehe Liste).
+  "oben"/"unten" müssen zu den Flächenfarben in assets/css/main.css passen.
+*/ -}}
+{{- $farben := dict
+  "leinen-salbei" (dict "oben" "#f7f4ee" "unten" "#d7dccb" "lagen" (slice "#eee5d3" "#e3e9de" "#c3ccb4" "#cfd6c2"))
+  "salbei-ton"    (dict "oben" "#d7dccb" "unten" "#e7c9b6" "lagen" (slice "#b9c4a6" "#eee5d3" "#eec3a4" "#dfb295") "gespiegelt" true)
+  "ton-gruen"     (dict "oben" "#e7c9b6" "unten" "#183f3b" "lagen" (slice "#d9ab8a" "#9da67f" "#5f8172" "#2f6460"))
+  "gruen-leinen"  (dict "oben" "#183f3b" "unten" "#f7f4ee" "lagen" (slice "#2f6460" "#5f8172" "#a9b795" "#e6dcc3") "gespiegelt" true)
+  "leinen-hell"   (dict "oben" "#f7f4ee" "unten" "#e3e9de" "lagen" (slice "#eee5d3" "#d7dccb" "#c8d2bd" "#d9e1d1"))
+  "hell-leinen"   (dict "oben" "#e3e9de" "unten" "#f7f4ee" "lagen" (slice "#cbd5c0" "#ecd5c4" "#eee5d3" "#f3ecdf") "gespiegelt" true)
+}}
+{{- $w := index $farben . }}
+{{- if not $w }}{{ errorf "Übergang nicht bekannt: %s" . }}{{ end }}
+{{- $id := printf "welle-%s" . }}
+{{- $kanten := slice
+  "M0 62C180 4 340 14 520 62S860 146 1080 74 1340 4 1440 34"
+  "M0 112C200 52 330 142 560 112S900 32 1120 96 1350 130 1440 78"
+  "M0 122C160 170 380 84 600 136S960 182 1160 116 1380 104 1440 138"
+  "M0 176C220 114 420 192 660 170S1020 124 1220 180 1400 190 1440 162"
+}}
+<div class="welle" aria-hidden="true">
+  <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+    <defs>
+      {{- range $i, $f := $w.lagen }}
+      <linearGradient id="{{ $id }}-{{ $i }}"{{ if modBool $i 2 }} x1="1" x2="0"{{ end }}><stop offset="0" stop-color="{{ $f }}" stop-opacity=".95"/><stop offset=".55" stop-color="{{ $f }}" stop-opacity=".6"/><stop offset="1" stop-color="{{ $f }}" stop-opacity=".85"/></linearGradient>
+      {{- end }}
+    </defs>
+    <rect width="1440" height="220" fill="{{ $w.oben }}"/>
+    <g{{ if $w.gespiegelt }} transform="matrix(-1 0 0 1 1440 0)"{{ end }}>
+      {{- range $i, $k := $kanten }}
+      <path d="{{ $k }}V220H0Z" fill="url(#{{ $id }}-{{ $i }})"/>
+      {{- end }}
+      <path d="M0 194C240 218 420 158 700 192S1120 216 1440 182V221H0Z" fill="{{ $w.unten }}"/>
+      <g fill="none" stroke="#fffdf8" stroke-width="1">
+        <path vector-effect="non-scaling-stroke" d="M0 74C190 12 350 26 530 72S860 156 1090 84 1340 14 1440 46" opacity=".7"/>
+        <path vector-effect="non-scaling-stroke" d="M0 100C200 66 350 128 560 124S920 46 1130 106 1350 122 1440 92" opacity=".55" stroke-dasharray="7 4"/>
+        <path vector-effect="non-scaling-stroke" d="M0 122C160 170 380 84 600 136S960 182 1160 116 1380 104 1440 138" opacity=".75"/>
+        <path vector-effect="non-scaling-stroke" d="M0 168C230 122 420 184 650 180S1010 134 1210 172 1400 178 1440 172" opacity=".6"/>
+      </g>
+    </g>
+  </svg>
+</div>

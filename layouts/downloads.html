@@ -3,6 +3,7 @@
 {{ define "main" }}
 <article>
   <header class="wrap seitenkopf">
+    {{ partial "ecke.html" . }}
     <h1>{{ .Title }}</h1>
   </header>
   <div class="wrap content downloads-einleitung">
@@ -11,6 +12,7 @@
   <div class="wrap angebote">
     {{- range .Params.bereiche }}
     <section class="angebot {{ if eq .art "kurs" }}sand{{ else }}salbei{{ end }}">
+      {{ partial "ovalform.html" $ }}
       <h2>{{ .titel }}</h2>
       <p>{{ .text }}</p>
       {{ partial "downloadknopf.html" .art }}

@@ -24,8 +24,9 @@ Vorschau: `python3 werkzeuge/vorschau.py <ziel>/website <seite>/index.html <ausg
 - Schriften: Sofia Sans (Text, 400/600) und Sofia Sans Semi Condensed (Überschriften, 600), lokal in `static/fonts/`. Keine Kursiv-Wechsel in Überschriften, keine Serifen, keine Handschrift.
 - Größen: Fließtext 1.125rem, nichts unter 0.875rem.
 - Ecken: Flächen, Fotos, Felder immer nur an EINER Ecke stark gerundet (`var(--bogen)`), sonst `var(--ecke)` (4 px). Die runde Ecke wechselt zwischen benachbarten Elementen. Knöpfe 4 px rundum.
+- Formen aus dem Flyer (Ovale mit Ring, geschlängelte Linien, `schwung` an jedem Foto an wechselnder Stelle, `welle` zwischen Farbflächen): siehe `DESIGN.md` Abschnitt 4. Immer hinter dem Text, nie über Gesichtern; Ovale nur für kurze Texte.
 - Pro Abschnitt höchstens eine Farbfläche; innen mit Linien gliedern, keine Kästen in Kästen.
-- Startseite, Reihenfolge und Hintergründe: Einstieg (Leinen) → Angebote (Leinen, Karten Salbei hell/Sand) → „Schmerz ist real“ mit Foto (Salbei dunkel) → Termine (Rotton hell `#e7c9b6`, Schrift Tiefgrün `#13302c`, zwei Spalten mit Linie) → Störer (Waldgrün) → Über mich (Leinen) → Fragen (Salbei hell) → Kontaktformular (Leinen).
+- Startseite, Reihenfolge und Hintergründe: Einstieg (Leinen) → Angebote (Leinen, Ovale Salbei hell/Sand) → „Schmerz ist real“ mit Foto (Salbei dunkel) → Termine (Rotton hell `#e7c9b6`, Schrift Tiefgrün `#13302c`, zwei Spalten mit Linie) → Störer (Waldgrün) → Über mich (Leinen) → Fragen (Salbei hell) → Kontaktformular (Leinen).
 - Anrede „du“.
 
 ## Technik – nicht verletzen

@@ -4,15 +4,18 @@
 <article>
   {{- with .Params.bild }}
   <header class="wrap seitenkopf mit-bild">
+    {{ partial "ecke.html" . }}
     <h1>{{ $.Title }}</h1>
-    <figure>{{ partial "bild.html" (dict "datei" .datei "alt" .alt "groessen" "(max-width: 760px) 92vw, 30rem" "zuerst" true) }}</figure>
+    <figure>{{ partial "schwung.html" (.linie | default "unten-links") }}{{ partial "bild.html" (dict "datei" .datei "alt" .alt "groessen" "(max-width: 760px) 92vw, 30rem" "zuerst" true) }}</figure>
   </header>
   {{- else }}
   <header class="wrap seitenkopf">
+    {{ partial "ecke.html" . }}
     <h1>{{ .Title }}</h1>
   </header>
   {{- end }}
   <div class="wrap content">
+    {{- if .Params.bild }}{{ partial "schlange.html" "rechts" }}{{ end }}
     {{ .Content }}
   </div>
 </article>

@@ -25,7 +25,7 @@ Alle Farben stehen als Variablen oben in `assets/css/main.css`. Kontraste sind n
 | Moos | `#52645a` | leise Texte, Überzeilen (nur auf hellen Flächen) |
 | Leinen | `#f7f4ee` | Grundfläche |
 | Papier | `#fffdf8` | helle Schrift auf Grün, Formularfläche |
-| Sand | `#eee5d3` | Fläche Kurse (MBPM), Notiz am Startfoto |
+| Sand | `#eee5d3` | Fläche Kurse (MBPM) |
 | Salbei hell | `#e3e9de` | Fläche Beratung (PRT), Fläche „Häufige Fragen“ |
 | Salbei dunkel | `#d7dccb` | Fläche „Schmerz ist real“ |
 | Rotton hell | `#e7c9b6` | Fläche „Termine“ (heller Ton aus der Prototyp-Kurskarte) |
@@ -50,9 +50,15 @@ Verworfen: Buchschriften mit Serifen (Newsreader, Cormorant, Fraunces), Flyer-Ha
 ## 4 · Formen
 
 - **Flächen, Fotos und Felder sind immer nur an EINER Ecke stark gerundet** (`--bogen`, 72 px; auf dem Handy 48 px), alle anderen Ecken nur leicht (`--ecke`, 4 px).
-- Die runde Ecke wechselt von Element zu Element: Startfoto oben links, PRT-Karte oben rechts, MBPM-Karte unten rechts, Foto „Schmerz ist real“ unten rechts, Porträt unten links, Kontaktformular oben links.
+- Die runde Ecke wechselt von Element zu Element: Startfoto oben links, Foto „Schmerz ist real“ unten rechts, Porträt unten links, Kontaktformular oben links.
 - Knöpfe: 4 px Rundung rundum (wie im Prototyp), keine Pillenform.
-- Schmuck: ein dezenter Farbklecks in Ton oben links auf der Startseite und eine feine Linie in Salbei am Startfoto. Sparsam einsetzen.
+- **Bewegte Formen aus dem Flyer** (Ziel: die Seite soll Bewegung ausstrahlen und trotzdem ruhig lesbar bleiben). Alle liegen hinter dem Text; Bausteine in `layouts/_partials/`:
+  - **Ovale Farbfelder mit versetztem Ring** (`ovalform.html`): die zwei Angebote, die Downloads-Übersicht und je ein kurzer Kernsatz auf den Unterseiten (Baustein `{{< oval "Überschrift" >}}Text{{< /oval >}}`). Nur für kurze Texte. Ausnahme von der Ein-Ecken-Regel.
+  - **Geschlängelte Linien** (`schlange.html`) am Seitenrand, nie hinter Fließtext.
+  - **Schwungvolle Linie an jedem Foto** (`schwung.html`), jeweils an einer anderen Stelle; bei Unterseiten im Kopf der Datei unter `bild:` → `linie:`. Nie über ein Gesicht legen.
+  - **Farbfläche in der Ecke** (`ecke.html`) oben links auf jeder Seite.
+  - **Weiche Übergänge** (`welle.html`): halb durchsichtige Wellen zwischen den großen Farbflächen, wie auf dem Titelbild des Flyers. Bewusst flach (höchstens 124 px) und mit feinen Linien, damit sie den Lesefluss nicht stören. Wer eine Flächenfarbe ändert, muss sie auch dort ändern.
+  - Die Linien zeichnen sich beim Scrollen einmal sanft (nur CSS). Bei „Bewegung reduzieren“ im Gerät stehen sie still.
 - Logo-Zeichen (vorläufig): eine geschwungene Linie mit Ton-Punkt neben dem Namen (Inline-SVG in `layouts/_partials/header.html`).
 
 ## 5 · Aufbau der Seiten
@@ -63,8 +69,8 @@ Verworfen: Buchschriften mit Serifen (Newsreader, Cormorant, Fraunces), Flyer-Ha
 
 | # | Abschnitt | Hintergrund |
 |---|---|---|
-| 1 | Einstieg: Überzeile, Titel, Text, zwei Knöpfe, Startfoto mit Notiz | Leinen |
-| 2 | Die zwei Angebote mit Links zu den Unterseiten | Leinen (Karten Salbei hell / Sand) |
+| 1 | Einstieg: Überzeile, Titel, Text, zwei Knöpfe, Startfoto (ohne Text darauf) | Leinen |
+| 2 | Die zwei Angebote mit Links zu den Unterseiten | Leinen (Ovale Salbei hell / Sand) |
 | 3 | „Schmerz ist real“ mit Querformat-Foto (Hände) | Salbei dunkel |
 | 4 | Termine: Überschrift nur „Termine“; links Kurse (großes Datum + Zeilen), rechts Einzelberatung; getrennt durch feine Linie, **keine Kästen** | Rotton hell |
 | 5 | Störer „Ein erster Schritt darf klein sein.“ | Waldgrün |

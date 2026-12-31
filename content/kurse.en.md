@@ -9,6 +9,7 @@ menus:
 bild:
   datei: "haende-see.jpg"
   alt: "Two hands touching in front of a lake in the evening light."
+  linie: "unten-rechts"   # position of the curved line on the photo
 
 # Course dates – shown here AND on the home page (see kurse.de.md)
 termine:
@@ -50,7 +51,9 @@ A core idea of MBPM is the distinction between two levels: the symptom itself an
 
 ## A considerate space
 
-There is no pressure to perform. Breaks and changes of position are always welcome. You can sit or move in whatever way feels good for you. Pacing, your individual limits and self-determination come first. We are happy to talk beforehand about whether the course format suits you and what you might need in order to take part.
+{{< oval "There is no pressure to perform." >}}Breaks and changes of position are always welcome.{{< /oval >}}
+
+You can sit or move in whatever way feels good for you. Pacing, your individual limits and self-determination come first. We are happy to talk beforehand about whether the course format suits you and what you might need in order to take part.
 
 ## Who is it for?
 

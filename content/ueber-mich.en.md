@@ -8,6 +8,7 @@ menus:
 bild:
   datei: "portraet-wiese.jpg"
   alt: "Portrait of Ann-Kathrin Seidel: smiling, with curly reddish-brown hair and a dark green jumper in front of a blurred meadow."
+  linie: "seite-links"   # position of the curved line on the photo
 ---
 
 I accompany people with chronic pain and other persistent symptoms – in individual counselling and in mindfulness courses. In my work, I combine sound knowledge, mindful practice and my own experience.
@@ -24,7 +25,11 @@ I know from my own experience how much chronic pain can restrict your life. For 
 
 ## How I work
 
-I would like to support you in finding your own steps back into a self-determined life. You set the pace, your limits come first, and breaks are always welcome. It is important to me that you get to know tools you can use yourself in your everyday life – and that you feel strengthened in your self-efficacy along the way.
+I would like to support you in finding your own steps back into a self-determined life.
+
+{{< oval "You set the pace." >}}Your limits come first, and breaks are always welcome.{{< /oval >}}
+
+It is important to me that you get to know tools you can use yourself in your everyday life – and that you feel strengthened in your self-efficacy along the way.
 
 You can find out more about [counselling](/beratung) and the [courses](/kurse).
 
