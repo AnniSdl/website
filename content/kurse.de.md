@@ -10,6 +10,7 @@ menus:
 bild:
   datei: "haende-see.jpg"
   alt: "Zwei Hände berühren sich vor einem See im Abendlicht."
+  linie: "unten-rechts"   # Lage der geschwungenen Linie am Foto
 
 # =====================================================================
 #  KURSTERMINE – erscheinen hier UND auf der Startseite.
@@ -55,7 +56,9 @@ Ein Grundgedanke von MBPM ist die Unterscheidung zwischen zwei Ebenen: dem Sympt
 
 ## Ein rücksichtsvoller Raum
 
-Es gibt keinen Leistungsdruck. Pausen und Positionswechsel sind jederzeit willkommen. Du kannst so sitzen oder dich bewegen, wie es dir guttut. Pacing, deine individuellen Belastungsgrenzen und Selbstbestimmung haben Vorrang. Ob der Kursrahmen für dich passt und was du brauchen könntest, um teilzunehmen, klären wir gern vorher in einem Gespräch.
+{{< oval "Es gibt keinen Leistungsdruck." >}}Pausen und Positionswechsel sind jederzeit willkommen.{{< /oval >}}
+
+Du kannst so sitzen oder dich bewegen, wie es dir guttut. Pacing, deine individuellen Belastungsgrenzen und Selbstbestimmung haben Vorrang. Ob der Kursrahmen für dich passt und was du brauchen könntest, um teilzunehmen, klären wir gern vorher in einem Gespräch.
 
 ## Für wen ist der Kurs gedacht?
 

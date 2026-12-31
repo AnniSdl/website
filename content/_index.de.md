@@ -29,7 +29,6 @@ einstieg:
   bild:
     datei: "barfuss-wiese.jpg"
     alt: "Ein nackter Fuß unter einer hochgekrempelten Hose geht über eine sonnige Wiese."
-    notiz: "In deinem Tempo. Mit deinen Grenzen."
 
 # ---------- 2 · Die zwei Angebote ----------
 angebote:

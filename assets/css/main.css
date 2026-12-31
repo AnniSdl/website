@@ -61,6 +61,7 @@
   --sand: #eee5d3;         /* Flächen (Kurse) */
   --salbei-hell: #e3e9de;  /* Flächen (Beratung) */
   --salbei: #b6bfae;       /* nur Linien und Formen, nie Text */
+  --salbei-ring: #a3b498;  /* Ring um das grüne Oval (Beratung), nur Linie */
   --salbei-dunkel: #d7dccb;/* Fläche „Schmerz ist real“ */
   --ton-flaeche: #e7c9b6;  /* Fläche „Termine“ (heller Rotton aus dem Prototyp) */
   --tiefgruen: #13302c;    /* Schrift auf der Ton-Fläche */
@@ -268,10 +269,6 @@ a:focus-visible, .button:focus-visible {
   padding-bottom: clamp(3rem, 7vw, 5.5rem);
 }
 .einstieg .einleitung { max-width: 38ch; }
-.klecks {
-  position: absolute; z-index: -1;
-  left: -9rem; top: -4rem; width: 20rem;
-}
 .einstieg-bild { position: relative; margin: 0; }
 .einstieg-bild img {
   width: 100%;
@@ -279,21 +276,6 @@ a:focus-visible, .button:focus-visible {
   object-fit: cover;
   object-position: 50% 65%;
   border-radius: 110px var(--ecke) var(--ecke) var(--ecke);
-}
-.einstieg-bild .linie {
-  position: absolute; right: -2.5rem; top: -2rem;
-  width: 11rem; color: var(--salbei);
-}
-.notiz {
-  position: absolute; left: -2rem; bottom: 2rem;
-  background: var(--sand);
-  color: var(--waldgruen);
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  font-size: 1.3rem;
-  line-height: 1.25;
-  padding: 0.9rem 1.3rem;
-  border-radius: var(--ecke) 32px var(--ecke) var(--ecke);
 }
 
 /* ---------- Startseite: Angebote ---------- */
@@ -304,14 +286,17 @@ a:focus-visible, .button:focus-visible {
   padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
 }
 .angebot {
-  padding: clamp(1.75rem, 3.5vw, 2.75rem);
-  display: flex; flex-direction: column; align-items: flex-start;
+  position: relative; z-index: 0;
+  padding: clamp(4rem, 7vw, 5.75rem) 17% clamp(4rem, 7vw, 5.5rem);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
 }
-.angebot.salbei { background: var(--salbei-hell); border-radius: var(--ecke) var(--bogen) var(--ecke) var(--ecke); }
-.angebot.sand { background: var(--sand); border-radius: var(--ecke) var(--ecke) var(--bogen) var(--ecke); }
+.angebot.salbei .ovalform { color: var(--salbei-hell); }
+.ovalform .ring { stroke: var(--ton); }
+.angebot.salbei .ring { stroke: var(--salbei-ring); }  /* PRT: Ring in Grün statt Ton */
+.angebot.sand .ovalform { color: var(--sand); transform: scaleX(-1); }
 .angebot h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 2.8vw, 2.25rem); }
 .angebot p { color: var(--text-weich); }
-.angebot .mehr { margin-top: auto; }
 
 /* ---------- Startseite: Schmerz-Grafik ---------- */
 .grafik { margin: 0; }
@@ -465,9 +450,6 @@ a:focus-visible, .button:focus-visible {
   .termine-spalten, .seitenkopf.mit-bild { grid-template-columns: 1fr; }
   .einstieg-bild { margin-left: 1rem; }
   .einstieg-bild img { border-top-left-radius: 80px; aspect-ratio: 4 / 4; }
-  .einstieg-bild .linie { right: -0.5rem; width: 8rem; }
-  .notiz { left: -1rem; font-size: 1.15rem; }
-  .klecks { width: 13rem; left: -8rem; }
   .vorstellung figure { max-width: 22rem; }
   .marke { font-size: 0.9rem; max-width: 8rem; }
   .marke.mitte { font-size: 1.25rem; }
@@ -497,9 +479,11 @@ a:focus-visible, .button:focus-visible {
 .flaeche-ton { background: var(--ton-flaeche); color: var(--tiefgruen); }
 .flaeche-ton h2, .flaeche-ton h3 { color: var(--tiefgruen); }
 .flaeche-ton .termine-bereich > h2 { margin: 0 0 2.5rem; font-size: clamp(2.25rem, 4.5vw, 3.25rem); }
-.termin-spalten { display: grid; grid-template-columns: 1.2fr 0.8fr; }
-.termin-spalten > div:first-child { padding-right: clamp(2rem, 5vw, 4rem); }
-.termin-spalten > div + div { border-left: 1px solid rgba(19, 48, 44, 0.3); padding-left: clamp(2rem, 5vw, 4rem); }
+.termin-spalten { display: grid; grid-template-columns: 1.2fr auto 0.8fr; column-gap: clamp(1.25rem, 3.2vw, 2.75rem); }
+/* Welle zwischen Kurs und Beratung */
+.trennwelle { position: relative; width: 3rem; color: var(--ton); }
+.trennwelle svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trennwelle .waagerecht { display: none; }
 .termin-block + .termin-block { margin-top: 2.5rem; }
 .termin-block h3 { margin: 0 0 0.25rem; font-size: 1.15rem; letter-spacing: 0.02em; }
 .grosses-datum {
@@ -516,8 +500,9 @@ a:focus-visible, .button:focus-visible {
 .flaeche-ton .button.hell:hover { background: rgba(255, 253, 248, 0.5); }
 @media (max-width: 760px) {
   .termin-spalten { grid-template-columns: 1fr; }
-  .termin-spalten > div:first-child { padding-right: 0; }
-  .termin-spalten > div + div { border-left: 0; padding-left: 0; border-top: 1px solid rgba(19, 48, 44, 0.3); padding-top: 2rem; margin-top: 2.5rem; }
+  .trennwelle { width: 100%; height: 2.75rem; margin: 2.25rem 0 2rem; }
+  .trennwelle .senkrecht { display: none; }
+  .trennwelle .waagerecht { display: block; }
   .zeilen div { grid-template-columns: 1fr; gap: 0; }
 }
 
@@ -536,7 +521,7 @@ a:focus-visible, .button:focus-visible {
 .kopf-rechts .sprachwahl { margin-right: 0.5rem; }
 .button.hell[aria-current="page"] { background: var(--salbei-hell); }
 .downloads-einleitung { padding-bottom: 2rem; }
-.angebot > p:last-child { margin: auto 0 0; }
+.angebot > p:last-child { margin: 0; }
 
 /* Geschützte Übersichtsseiten bei All-inkl. (werkzeuge/downloadbereich) */
 .dateien { list-style: none; padding: 0; }
@@ -558,3 +543,95 @@ a:focus-visible, .button:focus-visible {
   .kopf-rechts .sprachwahl { margin-right: 0.25rem; }
   .kopf-rechts .button.klein { padding: 0.5rem 0.9rem; white-space: nowrap; }
 }
+
+/* =====================================================================
+   BEWEGTE FORMEN AUS DEM FLYER
+   Ovale Farbfelder, Linien an den Fotos, weiche Übergänge.
+   Alles ist reiner Schmuck und liegt hinter dem Text.
+   ===================================================================== */
+
+/* ---------- Weiche Übergänge zwischen den großen Farbflächen ---------- */
+.welle { position: relative; z-index: -1; overflow: hidden; height: clamp(96px, 8vw, 124px); margin: -1px 0; }
+.welle svg { position: absolute; top: 0; left: 50%; width: max(100%, 46rem); height: 100%; transform: translateX(-50%); }
+/* Die Wellen bringen selbst Abstand mit, deshalb hier weniger */
+.welle + section { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.welle + .flaeche-ton { padding-top: 0; }
+.welle + .flaeche-ton .termine-bereich { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.flaeche-salbei-dunkel, .flaeche-salbei, .ermutigung, .vorstellung { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.termine-bereich { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* ---------- Ovale Farbfelder ---------- */
+.ovalform { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--sand); }
+.angebote { position: relative; gap: 2rem clamp(1rem, 3vw, 2.5rem); }
+.oval {
+  position: relative; z-index: 0;
+  width: 21rem; max-width: 100%;
+  margin: 2rem auto;
+  padding: 4.25rem 3.25rem 4rem 3.5rem;
+  text-align: center;
+}
+.oval p { margin: 0; }
+.oval .oval-titel {
+  font-family: var(--schrift-titel); font-weight: 600;
+  font-size: 1.6rem; line-height: 1.15; color: var(--waldgruen);
+  margin-bottom: 0.6rem; text-wrap: balance;
+}
+/* Am Computer steht das Oval rechts neben dem Text */
+@media (min-width: 1100px) {
+  .content > .oval { float: right; margin: -1rem 0 1rem; }
+}
+
+/* ---------- Farbfläche in der Ecke ---------- */
+.einstieg, .seitenkopf { position: relative; }
+.ecke {
+  position: absolute; z-index: -1; top: 0; left: calc(50% - 50vw);
+  width: clamp(8.5rem, 21vw, 19rem); height: auto;
+}
+
+/* Seiten ohne Foto: Überschrift beginnt unterhalb der Farbfläche */
+.seitenkopf:not(.mit-bild) { padding-top: clamp(7.25rem, 14vw, 11.5rem); }
+.angebot .buchung-bald { border-left: 0; padding-left: 0; }
+
+/* ---------- Schwungvolle Linie an jedem Foto ---------- */
+figure:has(> .schwung) { position: relative; }
+.schwung { position: absolute; z-index: 1; width: clamp(8rem, 15vw, 12rem); height: auto; color: var(--salbei); overflow: visible; pointer-events: none; }
+.schwung.oben-rechts { right: -2.5rem; top: -2rem; }
+.schwung.oben-links { left: -2.75rem; top: -2.25rem; transform: scaleX(-1); }
+.schwung.unten-rechts { right: -3rem; bottom: -2rem; transform: scaleY(-1); }
+.schwung.unten-links { left: -3rem; bottom: -2.25rem; transform: rotate(180deg); }
+.schwung.seite-links { left: -4.5rem; top: 42%; transform: rotate(-80deg); }
+.schwung.seite-rechts { right: -4.5rem; top: 42%; transform: rotate(80deg); }
+
+/* ---------- Handy ---------- */
+@media (max-width: 760px) {
+  .einstieg, .seitenkopf { padding-top: 7.25rem; }
+  .einstieg-bild { margin-left: 0; }
+  .angebot { padding: 5rem 15% 4.75rem; }
+  .schwung { width: 7.5rem; }
+  .schwung.oben-rechts, .schwung.unten-rechts { right: -0.75rem; }
+  .schwung.oben-links, .schwung.unten-links { left: -0.75rem; }
+  .schwung.seite-links { left: -2rem; }
+  .schwung.seite-rechts { right: -2rem; }
+}
+
+/* ---------- Bewegung: Linien zeichnen sich beim Scrollen einmal sanft ----------
+   Nur in Browsern, die das können, und nie, wenn im Gerät „Bewegung
+   reduzieren“ eingestellt ist. Sonst sind die Linien einfach fertig da. */
+@keyframes zeichnen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .schwung path {
+      stroke-dasharray: 1;
+      animation: zeichnen linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+  .einstieg .schwung path, .seitenkopf .schwung path {
+    stroke-dasharray: 1;
+    animation: zeichnen 2.4s ease-out 0.3s both;
+    animation-timeline: auto;
+  }
+}
+/* Sehr schmale Handys: Knöpfe im Kopf dürfen umbrechen */
+@media (max-width: 350px) { .site-header .kopf-rechts { flex-wrap: wrap; } }

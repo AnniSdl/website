@@ -9,6 +9,7 @@ menus:
 bild:
   datei: "hand-wasser.jpg"
   alt: "Eine Hand berührt im Sonnenlicht vorsichtig eine Wasseroberfläche und spiegelt sich darin."
+  linie: "oben-links"   # Lage der geschwungenen Linie am Foto
 ---
 
 Chronische Schmerzen können das Leben auf den Kopf stellen. Sie greifen in den Alltag ein, in die Arbeit, in den Schlaf, in Beziehungen. Und oft bleibt die Frage nach dem Warum. Besonders, wenn medizinische Untersuchungen keine ausreichende Erklärung liefern. In der Einzelberatung arbeiten wir mit einer Methodik, die auf aktueller Schmerzforschung beruht. Unser Ziel: Dein Verhältnis zum Schmerz grundlegend zu verändern.
@@ -31,7 +32,7 @@ PRT geht davon aus, dass bei manchen chronischen Schmerzen das Gehirn und das Ne
 - **Belastungen einbeziehen:** Auch Stress, Druck und schwierige Gefühle können eine Rolle spielen. Wir schauen behutsam hin.
 - **Sicherheit stärken:** Angenehme Empfindungen, Selbstmitgefühl und Momente der Ruhe bekommen bewusst Raum.
 
-Du bestimmst das Tempo. Pausen und Grenzen sind jederzeit willkommen.
+{{< oval "Du bestimmst das Tempo." >}}Pausen und Grenzen sind jederzeit willkommen.{{< /oval >}}
 
 ## Für wen ist die Beratung gedacht?
 

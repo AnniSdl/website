@@ -9,6 +9,7 @@ menus:
 bild:
   datei: "hand-wasser.jpg"
   alt: "A hand carefully touching the surface of water in the sunlight, reflected in it."
+  linie: "oben-links"   # position of the curved line on the photo
 ---
 
 Chronic pain can turn your life upside down. It reaches into everyday life, into work, into sleep, into relationships. And often the question remains: why? Especially when medical examinations do not provide a sufficient explanation. In one-to-one counselling we work with methods based on current pain research. Our aim: to fundamentally change your relationship with pain.
@@ -31,7 +32,7 @@ PRT assumes that in some chronic pain conditions the brain and nervous system pl
 - **Including stress:** Pressure and difficult emotions can also play a part. We look at them gently.
 - **Strengthening safety:** Pleasant sensations, self-compassion and moments of calm are given conscious space.
 
-You set the pace. Breaks and limits are always welcome.
+{{< oval "You set the pace." >}}Breaks and limits are always welcome.{{< /oval >}}
 
 ## Who is it for?
 

@@ -11,10 +11,7 @@
 {{- /* ===== 1 · EINSTIEG ===== */}}
 {{- with $p.einstieg }}
 <section class="wrap einstieg" aria-labelledby="titel">
-  <svg class="klecks" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
-    <path d="M40 20C120-10 230 10 250 90s-40 120-120 150S-20 260 10 150 0 35 40 20Z" fill="#c9957c" opacity=".35"/>
-    <path d="M70 45C150 25 215 50 228 105" fill="none" stroke="#f7f4ee" stroke-width="3"/>
-  </svg>
+  {{ partial "ecke.html" . }}
   <div>
     {{- with .ueberzeile }}<p class="ueberzeile">{{ . }}</p>{{ end }}
     <h1 id="titel">{{ .titel }}</h1>
@@ -26,9 +23,8 @@
   </div>
   {{- with .bild }}
   <figure class="einstieg-bild">
-    <svg class="linie" viewBox="0 0 190 150" aria-hidden="true" focusable="false"><path d="M10 120C0 50 80 10 120 40s-30 90-70 70S50 20 180 15" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    {{ partial "schwung.html" "oben-rechts" }}
     {{ partial "bild.html" (dict "datei" .datei "alt" .alt "groessen" "(max-width: 760px) 92vw, 36rem" "zuerst" true) }}
-    {{- with .notiz }}<figcaption class="notiz">{{ replace (htmlEscape .) ". " ".<br>" | safeHTML }}</figcaption>{{ end }}
   </figure>
   {{- end }}
 </section>
@@ -39,6 +35,7 @@
 <section class="wrap angebote" id="angebote" aria-label="{{ i18n "angebote" }}">
   {{- range . }}
   <article class="angebot {{ .farbe | default "salbei" }}">
+    {{ partial "ovalform.html" $ }}
     {{- with .ueberzeile }}<p class="ueberzeile">{{ . }}</p>{{ end }}
     <h2>{{ .titel }}</h2>
     <p>{{ .text }}</p>
@@ -50,6 +47,7 @@
 
 {{- /* ===== 3 · WORUM ES GEHT (Schmerz ist real) ===== */}}
 {{- with $p.schmerz }}
+{{ partial "welle.html" "leinen-salbei" }}
 <section class="flaeche-salbei-dunkel" id="schmerz" aria-labelledby="schmerz-titel">
   <div class="wrap zweispaltig">
     <div>
@@ -59,7 +57,7 @@
       {{- with .hinweis }}<p class="leise">{{ . }}</p>{{ end }}
     </div>
     {{- with .bild }}
-    <figure class="schmerz-bild">{{ partial "bild.html" (dict "datei" .datei "alt" .alt "groessen" "(max-width: 760px) 92vw, 36rem") }}</figure>
+    <figure class="schmerz-bild">{{ partial "schwung.html" "unten-links" }}{{ partial "bild.html" (dict "datei" .datei "alt" .alt "groessen" "(max-width: 760px) 92vw, 36rem") }}</figure>
     {{- else }}
     {{- with .grafik }}
     <figure class="grafik">
@@ -85,6 +83,7 @@
 
 {{- /* ===== 4 · TERMINE UND ERMUTIGUNG ===== */}}
 {{- with $p.termine }}
+{{ partial "welle.html" "salbei-ton" }}
 <section class="flaeche-ton" id="termine" aria-labelledby="termine-titel">
   <div class="wrap termine-bereich">
     <h2 id="termine-titel">{{ .titel }}</h2>
@@ -107,6 +106,7 @@
         {{- end }}
         <div class="knoepfe">{{ partial "buchungsknopf.html" "kurs" }}</div>
       </div>
+      {{ partial "trennwelle.html" . }}
       <div>
         <div class="termin-block">
           {{- with .beratung_titel }}<h3>{{ . }}</h3>{{ end }}
@@ -124,6 +124,7 @@
   </div>
 </section>
 {{- with .ermutigung }}
+{{ partial "welle.html" "ton-gruen" }}
 <section class="flaeche-gruen ermutigung" aria-labelledby="ermutigung-titel">
   <div class="wrap">
     <h2 id="ermutigung-titel">{{ .titel }}</h2>
@@ -136,9 +137,10 @@
 
 {{- /* ===== 5 · ÜBER MICH (kurz) ===== */}}
 {{- with $p.vorstellung }}
+{{ partial "welle.html" "gruen-leinen" }}
 <section class="wrap vorstellung" aria-labelledby="vorstellung-titel">
   {{- with .bild }}
-  <figure>{{ partial "bild.html" (dict "datei" .datei "alt" .alt "groessen" "(max-width: 760px) 92vw, 28rem") }}</figure>
+  <figure>{{ partial "schwung.html" "unten-rechts" }}{{ partial "bild.html" (dict "datei" .datei "alt" .alt "groessen" "(max-width: 760px) 92vw, 28rem") }}</figure>
   {{- end }}
   <div>
     {{- with .ueberzeile }}<p class="ueberzeile">{{ . }}</p>{{ end }}
@@ -151,6 +153,7 @@
 
 {{- /* ===== 6 · HÄUFIGE FRAGEN ===== */}}
 {{- with $p.fragen }}
+{{ partial "welle.html" "leinen-hell" }}
 <section class="flaeche-salbei" id="fragen" aria-labelledby="fragen-titel">
   <div class="wrap zweispaltig fragen">
     <div>
@@ -172,6 +175,7 @@
 
 {{- /* ===== 7 · KONTAKT ===== */}}
 {{- with $p.kontakt }}
+{{ partial "welle.html" "hell-leinen" }}
 <section class="wrap zweispaltig kontakt" id="kontakt" aria-labelledby="kontakt-titel">
   <div>
     {{- with .ueberzeile }}<p class="ueberzeile">{{ . }}</p>{{ end }}

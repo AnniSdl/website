@@ -24,7 +24,6 @@ einstieg:
   bild:
     datei: "barfuss-wiese.jpg"
     alt: "A bare foot below a rolled-up trouser leg walking across a sunny meadow."
-    notiz: "At your own pace. Within your limits."
 
 angebote:
   - ueberzeile: "PRT · one-to-one, online"
